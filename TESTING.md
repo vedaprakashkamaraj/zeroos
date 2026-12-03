@@ -207,6 +207,42 @@ system and build type you used.
       installed other than the OS autostart entry.
 - [ ] No network requests are made by the dashboard itself.
 
+## Published release verification (v1.0.0)
+
+The first public release was built by GitHub Actions on native runners and
+published on 2026-12-03.
+
+| Check | Result |
+| --- | --- |
+| `Release` workflow (run 47131137683) | success on all three jobs |
+| Linux build (`ubuntu-22.04`) | 6m12s |
+| Windows build (`windows-latest`) | 6m24s |
+| macOS universal build (`macos-latest`) | 8m5s |
+| `CI` workflow on `main` (run 47131117975) | success |
+| Updater endpoint `releases/latest/download/latest.json` | HTTP 200, valid JSON |
+| Asset download with `Accept: application/octet-stream` | HTTP 206 redirect, correct ELF bytes |
+
+Release assets:
+
+| Platform | Assets |
+| --- | --- |
+| Windows | `MomOS_1.0.0_x64-setup.exe`, `MomOS_1.0.0_x64_en-US.msi` |
+| macOS (universal) | `MomOS_1.0.0_universal.dmg`, `MomOS_1.0.0_universal.app.tar.gz` |
+| Ubuntu/Debian | `MomOS_1.0.0_amd64.deb` |
+| Fedora/RHEL | `MomOS-1.0.0-1.x86_64.rpm` |
+| Any Linux | `MomOS_1.0.0_amd64.AppImage` |
+| Updater | `latest.json` plus `.sig` for every updater bundle |
+
+Every updater signature was verified offline against the public key embedded in
+`src-tauri/tauri.conf.json` using `minisign-verify` 0.3.0. All five checked
+bundles passed: AppImage, NSIS setup, macOS `.app.tar.gz`, deb, and rpm. The
+embedded public key also matches `~/.tauri/momos.key.pub`.
+
+Not yet exercised end to end: installing a **newer** signed release over 1.0.0.
+That requires publishing a 1.0.1 build and completing the user-approved download
+and restart on each platform. The check endpoint, download redirect, and
+signatures are verified; the remaining step is a real version upgrade.
+
 ## What is not automated
 
 - Real service login, playback, DRM, or regional availability.

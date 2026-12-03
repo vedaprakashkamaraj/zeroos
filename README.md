@@ -12,7 +12,7 @@ Built with Tauri 2, Rust, and a dependency-free vanilla JavaScript frontend.
 
 ## Status
 
-- **Version:** 1.0.0
+- **Version:** 1.0.0 — [published release](https://github.com/vedaprakashkamaraj/momos/releases/tag/v1.0.0).
 - **Verified locally:** Linux build, Rust unit tests, and headless UI tests.
 - **CI builds:** Linux, Windows 10/11, and macOS (Intel + Apple Silicon).
 - **Auto-updates:** signed GitHub Releases; the user approves every install.
