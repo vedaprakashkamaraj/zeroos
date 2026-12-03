@@ -1,0 +1,22 @@
+{
+  "name": "momos",
+  "private": true,
+  "version": "1.0.0",
+  "description": "MomOS — a calm, TV-style launcher for streaming apps.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "build:linux": "tauri build --bundles deb,rpm,appimage",
+    "test": "npm run test:ui",
+    "test:ui": "node tests/ui/run-ui-tests.mjs",
+    "icons": "tauri icon assets/icon-source.png",
+    "check": "cargo check --manifest-path src-tauri/Cargo.toml && node --check src/app.js"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.9.4",
+    "playwright": "^1.65.1"
+  }
+}

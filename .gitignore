@@ -1,0 +1,22 @@
+# Build output
+node_modules/
+src-tauri/target/
+src-tauri/gen/schemas/
+dist/
+
+# Local update signing key — never commit this file.
+*.key
+*.key.pub
+.env
+
+# Editor / OS noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Test artifacts
+test-results/
+playwright-report/
+docs/screenshot.png
