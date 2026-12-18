@@ -1,7 +1,7 @@
 /**
  * Tiny bridge to the Rust backend.
  *
- * MomOS uses Tauri's global API so the frontend needs no bundler and no runtime
+ * ZeroOS uses Tauri's global API so the frontend needs no bundler and no runtime
  * npm packages. When the page is opened in a normal browser for design review,
  * safe preview fallbacks keep the UI usable.
  */
