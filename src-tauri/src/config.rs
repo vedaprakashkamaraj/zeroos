@@ -14,13 +14,13 @@ pub const SETTINGS_FILE: &str = "settings.json";
 pub struct Settings {
     /// Start (and remember) the full-screen TV experience.
     pub start_fullscreen: bool,
-    /// Ask the OS to launch MomOS when the user logs in.
+    /// Ask the OS to launch ZeroOS when the user logs in.
     pub launch_at_startup: bool,
 }
 
 impl Default for Settings {
     fn default() -> Self {
-        // A full-screen first run is the entire point of MomOS.
+        // A full-screen first run is the entire point of ZeroOS.
         Self {
             start_fullscreen: true,
             launch_at_startup: false,
@@ -90,7 +90,7 @@ mod tests {
             .duration_since(UNIX_EPOCH)
             .unwrap()
             .as_nanos();
-        std::env::temp_dir().join(format!("momos-test-{label}-{}-{stamp}", std::process::id()))
+        std::env::temp_dir().join(format!("zeroos-test-{label}-{}-{stamp}", std::process::id()))
     }
 
     #[test]

@@ -34,7 +34,7 @@ pub async fn install(app: &AppHandle) -> Result<(), String> {
         .check()
         .await
         .map_err(|error| error.to_string())?
-        .ok_or_else(|| "MomOS is already up to date.".to_string())?;
+        .ok_or_else(|| "ZeroOS is already up to date.".to_string())?;
 
     let progress_app = app.clone();
     let mut downloaded: u64 = 0;
@@ -43,7 +43,7 @@ pub async fn install(app: &AppHandle) -> Result<(), String> {
             move |chunk_length, content_length| {
                 downloaded += chunk_length as u64;
                 let _ = progress_app.emit(
-                    "momos:update-progress",
+                    "zeroos:update-progress",
                     UpdateProgress {
                         downloaded,
                         total: content_length,
@@ -55,7 +55,7 @@ pub async fn install(app: &AppHandle) -> Result<(), String> {
         .await
         .map_err(|error| format!("Update failed: {error}"))?;
 
-    let _ = app.emit("momos:update-installed", ());
+    let _ = app.emit("zeroos:update-installed", ());
     Ok(())
 }
 
@@ -80,7 +80,7 @@ pub fn spawn_auto_check(app: AppHandle) {
                     }
                 };
                 if should_notify {
-                    let _ = app.emit("momos:update-available", info);
+                    let _ = app.emit("zeroos:update-available", info);
                 }
             }
             tokio::time::sleep(Duration::from_secs(6 * 60 * 60)).await;
