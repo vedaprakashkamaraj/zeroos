@@ -2171,7 +2171,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "momos"
+name = "zeroos"
 version = "1.0.0"
 dependencies = [
  "open",

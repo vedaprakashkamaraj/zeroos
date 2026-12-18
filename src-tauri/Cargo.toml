@@ -1,14 +1,14 @@
 [package]
-name = "momos"
+name = "zeroos"
 version = "1.0.0"
 description = "A calm, TV-style launcher for streaming apps"
-authors = ["MomOS contributors"]
+authors = ["ZeroOS contributors"]
 edition = "2021"
 rust-version = "1.77.2"
 license = "MIT"
 
 [lib]
-name = "momos_lib"
+name = "zeroos_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]

@@ -9,5 +9,5 @@ fn main() {
         std::env::set_var("WEBKIT_DISABLE_DMABUF_RENDERER", "1");
     }
 
-    momos_lib::run()
+    zeroos_lib::run()
 }

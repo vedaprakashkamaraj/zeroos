@@ -1,19 +1,36 @@
-# MomOS
+<div align="center">
 
-A calm, full-screen launcher for the streaming apps your family already uses.
+<img src="assets/icon-source.png" alt="ZeroOS icon" width="112">
 
-MomOS opens straight into five large tiles — Netflix, Prime Video, JioHotstar,
+# ZeroOS
+
+**Your streaming apps. One simple home.**
+
+A lightweight, full-screen desktop launcher for the services your family already uses.
+
+[![License: MIT](https://img.shields.io/github/license/vedaprakashkamaraj/zeroos?style=flat-square)](LICENSE)
+[![Tauri 2](https://img.shields.io/badge/Tauri-2-24C8DB?style=flat-square&logo=tauri&logoColor=white)](https://tauri.app/)
+[![Rust](https://img.shields.io/badge/Rust-backend-000000?style=flat-square&logo=rust)](https://www.rust-lang.org/)
+[![CI](https://img.shields.io/github/actions/workflow/status/vedaprakashkamaraj/zeroos/ci.yml?style=flat-square&label=CI)](https://github.com/vedaprakashkamaraj/zeroos/actions/workflows/ci.yml)
+
+[Download](#install) · [Features](#features) · [Build](#run-from-source) · [Documentation](#project-layout)
+
+</div>
+
+---
+
+ZeroOS opens straight into five large tiles — Netflix, Prime Video, JioHotstar,
 ZEE5, and YouTube. Pick one with the arrow keys, a remote, a mouse, or a touch,
-and MomOS hands the official website to your normal browser or installed app.
+and ZeroOS hands the official website to your normal browser or installed app.
 There are no accounts, feeds, recommendations, ads, or video servers inside
-MomOS.
+ZeroOS.
 
 Built with Tauri 2, Rust, and a dependency-free vanilla JavaScript frontend.
 
 ## Status
 
-- **Version:** 1.0.0 — [published release](https://github.com/vedaprakashkamaraj/momos/releases/tag/v1.0.0).
-- **Verified locally:** Linux build, Rust unit tests, and headless UI tests.
+- **Source version:** 1.0.0. Renamed from MomOS; the [published v1.0.0 release](https://github.com/vedaprakashkamaraj/zeroos/releases/tag/v1.0.0) still contains the original MomOS installers.
+- **Previous MomOS verification:** Linux build, Rust unit tests, and headless UI tests. The rebranded binaries require a new release and verification.
 - **CI builds:** Linux, Windows 10/11, and macOS (Intel + Apple Silicon).
 - **Auto-updates:** signed GitHub Releases; the user approves every install.
 - **Not included:** content playback, account management, scraping, DRM, or
@@ -33,46 +50,49 @@ Built with Tauri 2, Rust, and a dependency-free vanilla JavaScript frontend.
 - Full-screen TV layout on laptops and TVs; a single swipeable row on narrow
   screens.
 - Two preferences only: start full-screen and launch at startup.
-- Quiet, signed update checks. MomOS never downloads or restarts on its own.
+- Quiet, signed update checks. ZeroOS never downloads or restarts on its own.
 - Local assets only: no runtime fonts, icons, or analytics fetched from the
   network.
-- Single-instance behaviour: launching MomOS again focuses the existing window.
+- Single-instance behaviour: launching ZeroOS again focuses the existing window.
 
-## What MomOS is not
+## What ZeroOS is not
 
-MomOS is a launcher, not a streaming client. It does not embed websites, proxy
+ZeroOS is a launcher, not a streaming client. It does not embed websites, proxy
 video, store credentials, scrape catalogs, or bypass any service's terms. Each
 service opens in the browser or installed app that the user already trusts.
 
 ## Install
 
 Download the latest installer from
-[GitHub Releases](https://github.com/vedaprakashkamaraj/momos/releases/latest).
+[GitHub Releases](https://github.com/vedaprakashkamaraj/zeroos/releases/latest).
 
-| Platform | Recommended file |
-| --- | --- |
-| Windows 10/11 | `MomOS_*_x64-setup.exe` |
-| macOS Intel + Apple Silicon | `MomOS_*_universal.dmg` |
-| Ubuntu / Debian | `MomOS_*_amd64.deb` |
-| Fedora / RHEL | `MomOS-*.x86_64.rpm` |
-| Arch Linux / other Linux | `MomOS_*_amd64.AppImage` |
+> The v1.0.0 release still uses the MomOS name. The file patterns below describe
+> the existing installer and the next ZeroOS release after it is built and published.
+
+| Platform | Existing v1.0.0 (MomOS) | Future ZeroOS release |
+| --- | --- | --- |
+| Windows 10/11 | `MomOS_*_x64-setup.exe` | `ZeroOS_*_x64-setup.exe` |
+| macOS Intel + Apple Silicon | `MomOS_*_universal.dmg` | `ZeroOS_*_universal.dmg` |
+| Ubuntu / Debian | `MomOS_*_amd64.deb` | `ZeroOS_*_amd64.deb` |
+| Fedora / RHEL | `MomOS-*.x86_64.rpm` | `ZeroOS-*.x86_64.rpm` |
+| Arch Linux / other Linux | `MomOS_*_amd64.AppImage` | `ZeroOS_*_amd64.AppImage` |
 
 ### Linux notes
 
 - **AppImage** is the only Linux build supported by the built-in auto-updater.
-  Make it executable and run it:
+  Make it executable and run it (use the MomOS filename for v1.0.0):
   ```bash
-  chmod +x MomOS_*_amd64.AppImage
-  ./MomOS_*_amd64.AppImage
+  chmod +x ZeroOS_*_amd64.AppImage
+  ./ZeroOS_*_amd64.AppImage
   ```
 - **deb** and **rpm** packages are installed and upgraded by your system package
   manager. They do not use the in-app updater.
   ```bash
-  sudo apt install ./MomOS_*_amd64.deb
-  sudo dnf install ./MomOS-*.x86_64.rpm
+  sudo apt install ./ZeroOS_*_amd64.deb
+  sudo dnf install ./ZeroOS-*.x86_64.rpm
   ```
 - Arch Linux can run the AppImage directly. A native pacman package is not
-  published, so pacman cannot manage MomOS updates.
+  published, so pacman cannot manage ZeroOS updates.
 
 ### macOS notes
 
@@ -95,18 +115,21 @@ to confirm opening an app downloaded from the internet.
 Settings contains exactly two switches:
 
 - **Start fullscreen** — also remembers the last full-screen state.
-- **Launch at startup** — registers MomOS with the OS login items.
+- **Launch at startup** — registers ZeroOS with the OS login items.
 
-Settings live in a small JSON file outside the install directory, so installers
-and updates never erase them:
+Settings live in a small JSON file outside the install directory, so ordinary
+updates preserve them. The ZeroOS rebrand changes the application identifier;
+if upgrading from MomOS, copy the old settings (if desired) from
+`com.momos.launcher` to the corresponding new directory and disable any old
+startup entry before enabling ZeroOS at startup:
 
-- Linux: `~/.config/com.momos.launcher/settings.json`
-- macOS: `~/Library/Application Support/com.momos.launcher/settings.json`
-- Windows: `%APPDATA%\com.momos.launcher\settings.json`
+- Linux: `~/.config/com.zeroos.launcher/settings.json`
+- macOS: `~/Library/Application Support/com.zeroos.launcher/settings.json`
+- Windows: `%APPDATA%\com.zeroos.launcher\settings.json`
 
 ## Updates
 
-MomOS checks quietly about 20 seconds after launch and then every six hours.
+ZeroOS checks quietly about 20 seconds after launch and then every six hours.
 When a newer signed release exists, a small notice appears. Opening it shows the
 version and release notes. Nothing downloads until the user chooses **Install
 update**; nothing restarts until the user chooses **Restart now**.
@@ -128,8 +151,8 @@ Requirements:
 - Platform build dependencies listed in [BUILD.md](BUILD.md)
 
 ```bash
-git clone https://github.com/vedaprakashkamaraj/momos.git
-cd momos
+git clone https://github.com/vedaprakashkamaraj/zeroos.git
+cd zeroos
 npm ci
 npm run dev
 ```
@@ -152,7 +175,7 @@ Output is written to `src-tauri/target/release/bundle/`.
 
 ```bash
 # Rust unit tests
-cd src-tauri && cargo test
+(cd src-tauri && cargo test)
 
 # Headless UI tests (real frontend, mocked Tauri bridge)
 npm run test:ui
@@ -160,6 +183,8 @@ npm run test:ui
 # Everything CI checks
 ./scripts/check.sh
 ```
+
+Run each command from the repository root unless it changes directories.
 
 The UI suite runs the real `src/` frontend in Chromium with a mocked Tauri
 bridge. It covers navigation, launching, settings, update flow, responsive
@@ -207,7 +232,7 @@ coverage and the manual checklist.
 - Real playback, login, and DRM handling belong to each streaming service and
   the user's browser; they are not automated by this repository.
 - Windows and macOS builds are produced by CI on their native runners. This
-  repository was developed and interactively tested on Linux; interactive
+  original MomOS release was developed and interactively tested on Linux; interactive
   Windows/macOS playback is covered by the manual checklist, not by headless
   tests.
 - Linux auto-update is AppImage-only, a Tauri limitation.

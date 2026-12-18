@@ -75,25 +75,25 @@ jobs:
         uses: tauri-apps/tauri-action@v1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # Add the contents of ~/.tauri/momos.key to this repository secret.
+          # Add the contents of ~/.tauri/zeroos.key to this repository secret.
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           # Leave the secret unset when the key was generated with an empty password.
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         with:
           tagName: v__VERSION__
-          releaseName: "MomOS v__VERSION__"
+          releaseName: "ZeroOS v__VERSION__"
           releaseBody: |
-            MomOS v__VERSION__
+            ZeroOS v__VERSION__
 
             Download the installer for your computer:
 
-            - **Windows 10/11:** `MomOS_*_x64-setup.exe`
-            - **macOS (Intel + Apple Silicon):** `MomOS_*_universal.dmg`
-            - **Ubuntu/Debian:** `MomOS_*_amd64.deb`
-            - **Fedora/RHEL:** `MomOS-*.x86_64.rpm`
-            - **Any Linux:** `MomOS_*_amd64.AppImage`
+            - **Windows 10/11:** `ZeroOS_*_x64-setup.exe`
+            - **macOS (Intel + Apple Silicon):** `ZeroOS_*_universal.dmg`
+            - **Ubuntu/Debian:** `ZeroOS_*_amd64.deb`
+            - **Fedora/RHEL:** `ZeroOS-*.x86_64.rpm`
+            - **Any Linux:** `ZeroOS_*_amd64.AppImage`
 
-            MomOS includes signed auto-updates. It checks in the background, shows a
+            ZeroOS includes signed auto-updates. It checks in the background, shows a
             quiet notice, and installs only after you approve it.
 
             See the assets below for checksums and updater signatures.

@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "MomOS",
+  "productName": "ZeroOS",
   "version": "1.0.0",
-  "identifier": "com.momos.launcher",
+  "identifier": "com.zeroos.launcher",
   "build": {
     "frontendDist": "../src"
   },
@@ -11,7 +11,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "MomOS",
+        "title": "ZeroOS",
         "width": 1200,
         "height": 760,
         "minWidth": 880,
@@ -37,8 +37,8 @@
     "createUpdaterArtifacts": true,
     "category": "Entertainment",
     "shortDescription": "A calm, TV-style launcher for streaming apps",
-    "longDescription": "MomOS opens straight into a simple, full-screen grid of streaming apps. Pick one and watch. No accounts, no feeds, no ads.",
-    "copyright": "Copyright © 2026 MomOS contributors",
+    "longDescription": "ZeroOS opens straight into a simple, full-screen grid of streaming apps. Pick one and watch. No accounts, no feeds, no ads.",
+    "copyright": "Copyright © 2026 ZeroOS contributors",
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",
@@ -74,7 +74,7 @@
     "updater": {
       "active": true,
       "endpoints": [
-        "https://github.com/vedaprakashkamaraj/momos/releases/latest/download/latest.json"
+        "https://github.com/vedaprakashkamaraj/zeroos/releases/latest/download/latest.json"
       ],
       "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDNBNzlENTg5ODJFMTRGMzcKUldRM1QrR0NpZFY1T3RhenJpL28zSzVjUDBrTEFRVks3c2w3S0pzRjF3WWZ1NDczMHBXdnZyeWIK",
       "windows": {

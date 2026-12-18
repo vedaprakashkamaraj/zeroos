@@ -1,4 +1,4 @@
-//! MomOS backend: five streaming services, two preferences, signed updates.
+//! ZeroOS backend: five streaming services, two preferences, signed updates.
 
 pub mod apps;
 pub mod config;
@@ -32,7 +32,7 @@ struct SettingsPayload {
 }
 
 fn settings_dir(app: &AppHandle) -> Result<PathBuf, String> {
-    if let Ok(dir) = std::env::var("MOMOS_CONFIG_DIR") {
+    if let Ok(dir) = std::env::var("ZEROOS_CONFIG_DIR") {
         if !dir.trim().is_empty() {
             return Ok(PathBuf::from(dir));
         }
@@ -72,7 +72,7 @@ fn persist(app: &AppHandle, state: &AppState, settings: config::Settings) -> Res
         &settings,
     )?;
     *lock_settings(state) = settings;
-    let _ = app.emit("momos:settings-changed", payload(app, state));
+    let _ = app.emit("zeroos:settings-changed", payload(app, state));
     Ok(())
 }
 
@@ -97,7 +97,7 @@ fn set_start_fullscreen(
     let mut settings = current_settings(&state);
     settings.start_fullscreen = enabled;
     persist(&app, &state, settings)?;
-    let _ = app.emit("momos:fullscreen-changed", enabled);
+    let _ = app.emit("zeroos:fullscreen-changed", enabled);
     Ok(payload(&app, &state))
 }
 
@@ -229,7 +229,7 @@ pub fn run() {
             quit_app
         ])
         .build(tauri::generate_context!())
-        .expect("error while building MomOS")
+        .expect("error while building ZeroOS")
         .run(|app, event| {
             #[cfg(target_os = "macos")]
             if let tauri::RunEvent::Reopen { .. } = event {

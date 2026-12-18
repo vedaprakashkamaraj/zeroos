@@ -1,8 +1,10 @@
-# Testing MomOS
+# Testing ZeroOS
 
-MomOS has two automated suites: Rust unit tests for the backend and a headless
+ZeroOS has two automated suites: Rust unit tests for the backend and a headless
 Playwright suite for the real frontend. Neither suite needs a real streaming
 account, network access to a streaming service, or a desktop session.
+
+The project has been renamed; re-run these checks against ZeroOS before publishing a new release.
 
 ## Quick commands
 
@@ -27,9 +29,9 @@ The UI suite needs Chromium for Playwright:
 npx playwright install --with-deps chromium
 ```
 
-## Current local results
+## Historical local results (MomOS v1.0.0)
 
-Verified on Linux (Arch/Omarchy host, Rust 1.100, Node 26, WebKitGTK 4.1):
+The prior MomOS build was verified on Linux (Arch/Omarchy host, Rust 1.100, Node 26, WebKitGTK 4.1):
 
 | Suite | Result |
 | --- | --- |
@@ -48,7 +50,7 @@ build coverage, not interactive playback testing.
 
 ## Linux end-to-end smoke test
 
-The release AppImage was launched with a temporary `MOMOS_CONFIG_DIR` and a stub
+The original release AppImage was launched with a temporary `MOMOS_CONFIG_DIR` and a stub
 `xdg-open` on `PATH` that recorded the exact URL instead of opening a browser.
 This exercises the real window, real keyboard handling, the real Rust command
 layer, and the real OS-handler handoff without signing in to a service.
@@ -127,10 +129,10 @@ Tauri bridge before page scripts run. The suite checks:
 
 - An update-available event shows a notice without stealing focus.
 - The notice opens a modal with the new version and release notes.
-- Install progress is rendered from `momos:update-progress`.
+- Install progress is rendered from `zeroos:update-progress`.
 - Completion changes the primary action to **Restart now**.
 - **Restart now** sends the `restart_app` command.
-- A manual check with no update shows *MomOS is up to date.*
+- A manual check with no update shows *ZeroOS is up to date.*
 - Closing the update modal restores focus to a visible element.
 
 ### Responsive, accessibility, and motion
@@ -153,7 +155,7 @@ system and build type you used.
 - [ ] Installer completes without administrator rights on Windows (per-user NSIS).
 - [ ] First launch opens full-screen with all five tiles visible.
 - [ ] No flash of an empty or undecorated window before the dashboard appears.
-- [ ] Launching MomOS a second time focuses the existing window instead of
+- [ ] Launching ZeroOS a second time focuses the existing window instead of
       opening a duplicate.
 
 ### Every service
@@ -164,7 +166,7 @@ system and build type you used.
 - [ ] ZEE5 opens `https://www.zee5.com`.
 - [ ] YouTube opens `https://www.youtube.com`.
 - [ ] The correct service opens for the tile that was focused or clicked.
-- [ ] Signing in and playing a title works in the browser/app; MomOS itself is
+- [ ] Signing in and playing a title works in the browser/app; ZeroOS itself is
       not expected to handle login, DRM, or playback.
 
 ### Keyboard, mouse, touch, controller
@@ -181,7 +183,7 @@ system and build type you used.
 
 - [ ] Settings opens with `S` and the gear button.
 - [ ] Start fullscreen turns full-screen on and off immediately.
-- [ ] Launch at startup adds/removes MomOS from the OS login items.
+- [ ] Launch at startup adds/removes ZeroOS from the OS login items.
 - [ ] Quit and relaunch: both choices persist.
 - [ ] Install an update over the top: both choices still persist.
 - [ ] Corrupting or deleting `settings.json` falls back to defaults without a
@@ -189,7 +191,7 @@ system and build type you used.
 
 ### Updates
 
-- [ ] With no newer release, **Check for updates** shows *MomOS is up to date.*
+- [ ] With no newer release, **Check for updates** shows *ZeroOS is up to date.*
 - [ ] With a newer published release, a notice appears without moving focus.
 - [ ] Opening the notice shows the correct version and notes.
 - [ ] Installing shows progress and completes only after user approval.
@@ -210,7 +212,7 @@ system and build type you used.
 ## Published release verification (v1.0.0)
 
 The first public release was built by GitHub Actions on native runners and
-published on 2026-12-03.
+published on 2026-12-03 under the MomOS name. The following results describe that historical release, not a newly built ZeroOS release.
 
 | Check | Result |
 | --- | --- |

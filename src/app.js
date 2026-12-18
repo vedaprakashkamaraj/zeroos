@@ -205,7 +205,7 @@ function resetUpdateModal() {
   state.installed = false;
   state.installing = false;
   els.updateTitle.textContent = "Update available";
-  els.updateLead.innerHTML = 'MomOS <span data-update-version></span> is ready to install.';
+  els.updateLead.innerHTML = 'ZeroOS <span data-update-version></span> is ready to install.';
   els.updateReassure.textContent =
     "Your settings stay exactly as they are. You choose when to restart.";
   els.updateNotes.hidden = true;
@@ -374,7 +374,7 @@ async function checkForUpdates() {
     if (info) {
       openUpdateModal(info);
     } else {
-      showToast("MomOS is up to date.");
+      showToast("ZeroOS is up to date.");
     }
   } catch (error) {
     console.warn("Update check failed:", error);
@@ -447,7 +447,7 @@ function markInstalled() {
   els.updateProgressBar.style.width = "100%";
   els.updateProgressLabel.textContent = "Installed. Restart when you’re ready.";
   els.updateTitle.textContent = "Update installed";
-  els.updateLead.textContent = `MomOS ${state.update?.version || ""} is ready.`;
+  els.updateLead.textContent = `ZeroOS ${state.update?.version || ""} is ready.`;
   els.updateReassure.textContent =
     "Restart now, or later. Your settings and your place are safe.";
   els.updateNotes.hidden = true;
@@ -466,7 +466,7 @@ async function restartApp() {
   } catch (error) {
     els.updateInstall.disabled = false;
     els.updateInstall.textContent = "Restart now";
-    showToast("Couldn’t restart MomOS. Please close and open it again.", true);
+    showToast("Couldn’t restart ZeroOS. Please close and open it again.", true);
   }
 }
 
@@ -731,7 +731,7 @@ function checkForExistingGamepad() {
   if (!navigator.getGamepads) return;
   const pads = navigator.getGamepads();
   if (pads && [...pads].some((pad) => pad && pad.connected)) {
-    // A pad that was already connected when MomOS opened may not fire an event.
+    // A pad that was already connected when ZeroOS opened may not fire an event.
     gamepad.announced = true;
     startGamepad();
   }
@@ -741,11 +741,11 @@ function checkForExistingGamepad() {
 
 async function bindBackendEvents() {
   try {
-    await listen("momos:update-available", (event) => showUpdateBanner(event.payload));
-    await listen("momos:update-progress", (event) => onUpdateProgress(event.payload));
-    await listen("momos:update-installed", () => markInstalled());
-    await listen("momos:settings-changed", (event) => applyPayload(event.payload));
-    await listen("momos:fullscreen-changed", (event) => {
+    await listen("zeroos:update-available", (event) => showUpdateBanner(event.payload));
+    await listen("zeroos:update-progress", (event) => onUpdateProgress(event.payload));
+    await listen("zeroos:update-installed", () => markInstalled());
+    await listen("zeroos:settings-changed", (event) => applyPayload(event.payload));
+    await listen("zeroos:fullscreen-changed", (event) => {
       state.settings.startFullscreen = Boolean(event.payload);
       syncSettingsUI();
     });

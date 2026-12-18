@@ -1,6 +1,6 @@
-# Building MomOS
+# Building ZeroOS
 
-MomOS is a Tauri 2 application. The frontend is plain HTML/CSS/JavaScript and
+ZeroOS is a Tauri 2 application. The frontend is plain HTML/CSS/JavaScript and
 needs no bundler; Tauri serves `src/` directly. All packaging happens through the
 Tauri CLI.
 
@@ -72,7 +72,7 @@ sudo pacman -S --needed \
 1. Install the **Microsoft C++ Build Tools** with the *Desktop development with
    C++* workload. The MSVC linker is required by Rust.
 2. Install **WebView2**. It ships with Windows 11 and current Windows 10 updates;
-   the MomOS installer can also bootstrap it.
+   the ZeroOS installer can also bootstrap it.
 3. Install Rust with the `stable-x86_64-pc-windows-msvc` toolchain.
 4. Install Node.js 20+.
 
@@ -102,7 +102,7 @@ for Intel and Apple Silicon.
 npm run dev
 ```
 
-This starts Tauri in development mode and opens the MomOS window. The frontend
+This starts Tauri in development mode and opens the ZeroOS window. The frontend
 also has a browser preview fallback, so `src/index.html` can be served by a local
 static server for layout work. In a browser, launching opens the official URL in
 a new tab and settings are session-only.
@@ -160,14 +160,15 @@ from them.
 The updater public key is embedded in `src-tauri/tauri.conf.json` under
 `plugins.updater.pubkey`. Releases must be signed with the matching private key.
 
-This repository was initialised with a local key at `~/.tauri/momos.key`
-(empty password). **Never commit the private key.** The `.gitignore` excludes
+The original MomOS release used the existing signing key at
+`~/.tauri/momos.key`. Continue using that same matching private key (or store
+it under `~/.tauri/zeroos.key`); renaming the project does not rotate the key. **Never commit the private key.** The `.gitignore` excludes
 `*.key`.
 
 ### Add the key to GitHub
 
 ```bash
-gh secret set TAURI_SIGNING_PRIVATE_KEY < ~/.tauri/momos.key
+gh secret set TAURI_SIGNING_PRIVATE_KEY < ~/.tauri/zeroos.key
 ```
 
 If the key has a password:
@@ -182,10 +183,10 @@ unset. The workflow passes it through as an empty environment variable.
 ### Generate a new key
 
 ```bash
-npm run tauri -- signer generate -w ~/.tauri/momos.key
+npm run tauri -- signer generate -w ~/.tauri/zeroos.key
 ```
 
-Then copy the contents of `~/.tauri/momos.key.pub` into
+Then copy the contents of `~/.tauri/zeroos.key.pub` into
 `plugins.updater.pubkey` in `tauri.conf.json`. All existing installs will reject
 updates signed with the new key, so only rotate the key deliberately.
 
@@ -210,7 +211,7 @@ updates signed with the new key, so only rotate the key deliberately.
 6. Open the draft release, verify every platform is present, then publish it.
    The updater endpoint is:
    ```text
-   https://github.com/vedaprakashkamaraj/momos/releases/latest/download/latest.json
+   https://github.com/vedaprakashkamaraj/zeroos/releases/latest/download/latest.json
    ```
    Draft releases are not visible at `releases/latest`, so auto-updates go live
    only after publishing.
@@ -235,10 +236,11 @@ updates** to verify the full download-and-restart flow.
 ### Version and repository changes
 
 The updater endpoint is hard-coded to
-`vedaprakashkamaraj/momos`. If the repository is renamed or moved, update
+`vedaprakashkamaraj/zeroos`. If the repository is renamed or moved, update
 `plugins.updater.endpoints` in `src-tauri/tauri.conf.json` before the next
-release. If the app identifier changes, settings migration is the maintainer's
-responsibility.
+release. The rebrand changes the app identifier to `com.zeroos.launcher`. Existing
+MomOS settings and autostart entries are not automatically migrated. Verify
+upgrade behavior before releasing the renamed installer.
 
 ## CI
 
@@ -266,22 +268,22 @@ Install `patchelf`. This host does not include it by default.
 
 ### The window does not appear on Wayland
 
-MomOS sets `WEBKIT_DISABLE_DMABUF_RENDERER=1` on Linux at startup because
+ZeroOS sets `WEBKIT_DISABLE_DMABUF_RENDERER=1` on Linux at startup because
 WebKitGTK's DMA-BUF renderer can abort with a Wayland protocol error on some GPU
 and compositor combinations. The shared-memory fallback is plenty for this UI.
 
-If you need to test the DMA-BUF renderer, set the variable to `0` yourself; MomOS
+If you need to test the DMA-BUF renderer, set the variable to `0` yourself; ZeroOS
 will not override an existing value:
 
 ```bash
-WEBKIT_DISABLE_DMABUF_RENDERER=0 ./MomOS_*_amd64.AppImage
+WEBKIT_DISABLE_DMABUF_RENDERER=0 ./ZeroOS_*_amd64.AppImage
 ```
 
 On systems where the Wayland backend still fails, forcing XWayland is a
 workaround:
 
 ```bash
-GDK_BACKEND=x11 ./MomOS_*_amd64.AppImage
+GDK_BACKEND=x11 ./ZeroOS_*_amd64.AppImage
 ```
 
 ### `rpmbuild` not found

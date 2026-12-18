@@ -1,15 +1,15 @@
-# MomOS — common development tasks.
+# ZeroOS — common development tasks.
 #
 # Requires Node.js 20+, npm, and a Rust toolchain with clippy and rustfmt.
 
-.PHONY: help install dev build build:linux test test-rust test-ui lint fmt check clean
+.PHONY: help install dev build build-linux test test-rust test-ui lint fmt check clean
 
 help:
-	@echo "MomOS targets:"
+	@echo "ZeroOS targets:"
 	@echo "  make install     Install npm dependencies from the lockfile"
 	@echo "  make dev         Run the desktop app with hot reload"
 	@echo "  make build       Build the release app for the current OS"
-	@echo "  make build:linux Build Linux AppImage, deb, and rpm packages"
+	@echo "  make build-linux Build Linux AppImage, deb, and rpm packages"
 	@echo "  make test        Run Rust unit tests and headless UI tests"
 	@echo "  make test-rust   Run Rust unit tests"
 	@echo "  make test-ui     Run the Playwright UI suite"
@@ -27,7 +27,7 @@ dev:
 build:
 	npm run build
 
-build:linux:
+build-linux:
 	npm run build:linux
 
 test: test-rust test-ui

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Headless UI tests for MomOS.
+ * Headless UI tests for ZeroOS.
  *
  * Runs the real src/ frontend in Chromium with a mocked Tauri bridge, so no
  * desktop session (or real streaming account) is needed. Covers keyboard
@@ -72,7 +72,7 @@ function installMock() {
   const calls = [];
   const listeners = new Map();
 
-  window.__MOMOS_TEST__ = {
+  window.__ZEROOS_TEST__ = {
     calls,
     state,
     updateInfo: null,
@@ -99,11 +99,11 @@ function installMock() {
             state.autostart = Boolean(args.enabled);
             return structuredClone(state);
           case "launch_app":
-            if (window.__MOMOS_TEST__.failLaunch) throw new Error("mock launch failure");
+            if (window.__ZEROOS_TEST__.failLaunch) throw new Error("mock launch failure");
             return args.appId;
           case "check_for_update":
-            return window.__MOMOS_TEST__.updateInfo
-              ? structuredClone(window.__MOMOS_TEST__.updateInfo)
+            return window.__ZEROOS_TEST__.updateInfo
+              ? structuredClone(window.__ZEROOS_TEST__.updateInfo)
               : null;
           case "install_update":
             await new Promise((resolve) => setTimeout(resolve, 500));
@@ -156,14 +156,14 @@ async function newPage(browser, viewport, options = {}) {
   await page.addInitScript(installMock);
   await page.goto(`http://127.0.0.1:${server.address().port}/`, { waitUntil: "load" });
   await page.waitForSelector("body.is-ready");
-  await page.waitForFunction(() => window.__MOMOS_TEST__.calls.some((c) => c.command === "get_settings"));
+  await page.waitForFunction(() => window.__ZEROOS_TEST__.calls.some((c) => c.command === "get_settings"));
   return { context, page, errors };
 }
 
 async function main() {
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
   const browser = await chromium.launch({ headless: true });
-  console.log(`MomOS UI tests — ${new Date().toISOString()}\n`);
+  console.log(`ZeroOS UI tests — ${new Date().toISOString()}\n`);
 
   const { context, page, errors } = await newPage(browser, { width: 1600, height: 1000 });
 
@@ -258,7 +258,7 @@ async function main() {
     await page.keyboard.press("Enter");
     await page.waitForSelector("#launch:not([hidden])");
     assertEqual(
-      await page.evaluate(() => window.__MOMOS_TEST__.calls.filter((c) => c.command === "launch_app").at(-1)?.args.appId),
+      await page.evaluate(() => window.__ZEROOS_TEST__.calls.filter((c) => c.command === "launch_app").at(-1)?.args.appId),
       "primevideo",
       "launch_app appId",
     );
@@ -270,7 +270,7 @@ async function main() {
     await page.click(".tile--youtube");
     await page.waitForSelector("#launch:not([hidden])");
     assertEqual(
-      await page.evaluate(() => window.__MOMOS_TEST__.calls.filter((c) => c.command === "launch_app").at(-1)?.args.appId),
+      await page.evaluate(() => window.__ZEROOS_TEST__.calls.filter((c) => c.command === "launch_app").at(-1)?.args.appId),
       "youtube",
       "clicked YouTube",
     );
@@ -282,7 +282,7 @@ async function main() {
   await test("Escape leaves fullscreen and is reflected in settings", async () => {
     await page.keyboard.press("Escape");
     await page.waitForFunction(() =>
-      window.__MOMOS_TEST__.calls.some(
+      window.__ZEROOS_TEST__.calls.some(
         (c) => c.command === "set_start_fullscreen" && c.args.enabled === false,
       ),
     );
@@ -306,7 +306,7 @@ async function main() {
 
     await page.locator("#toggle-fullscreen").click();
     await page.waitForFunction(() =>
-      window.__MOMOS_TEST__.calls.some(
+      window.__ZEROOS_TEST__.calls.some(
         (c) => c.command === "set_start_fullscreen" && c.args.enabled === true,
       ),
     );
@@ -318,7 +318,7 @@ async function main() {
 
     await page.locator("#toggle-autostart").click();
     await page.waitForFunction(() =>
-      window.__MOMOS_TEST__.calls.some(
+      window.__ZEROOS_TEST__.calls.some(
         (c) => c.command === "set_launch_at_startup" && c.args.enabled === true,
       ),
     );
@@ -347,7 +347,7 @@ async function main() {
 
   await test("update notice never steals focus and installs on request", async () => {
     await page.evaluate(() =>
-      window.__MOMOS_TEST__.emit("momos:update-available", {
+      window.__ZEROOS_TEST__.emit("zeroos:update-available", {
         version: "1.1.0",
         currentVersion: "1.0.0",
         notes: "Faster startup.\nA calmer update flow.",
@@ -375,7 +375,7 @@ async function main() {
 
     await page.click("#update-install");
     await page.evaluate(() =>
-      window.__MOMOS_TEST__.emit("momos:update-progress", {
+      window.__ZEROOS_TEST__.emit("zeroos:update-progress", {
         downloaded: 5 * 1024 * 1024,
         total: 10 * 1024 * 1024,
       }),
@@ -393,7 +393,7 @@ async function main() {
     );
     await page.click("#update-install");
     assertEqual(
-      await page.evaluate(() => window.__MOMOS_TEST__.calls.some((c) => c.command === "restart_app")),
+      await page.evaluate(() => window.__ZEROOS_TEST__.calls.some((c) => c.command === "restart_app")),
       true,
       "restart command sent",
     );
@@ -406,14 +406,14 @@ async function main() {
     await page.waitForSelector("#settings.is-open");
     await page.click("#check-updates");
     await page.waitForSelector("#toast:not([hidden])");
-    assertEqual(await page.locator("#toast").textContent(), "MomOS is up to date.", "toast text");
+    assertEqual(await page.locator("#toast").textContent(), "ZeroOS is up to date.", "toast text");
     await page.keyboard.press("Escape");
     await page.waitForSelector("#settings", { state: "hidden" });
   });
 
   await test("launch errors are friendly, not raw backend errors", async () => {
     await page.evaluate(() => {
-      window.__MOMOS_TEST__.failLaunch = true;
+      window.__ZEROOS_TEST__.failLaunch = true;
     });
     await page.keyboard.press("Enter");
     await page.waitForFunction(() =>
@@ -422,7 +422,7 @@ async function main() {
     const toast = await page.locator("#toast").textContent();
     assert(!toast.includes("mock launch failure"), "raw error leaked into UI");
     await page.evaluate(() => {
-      window.__MOMOS_TEST__.failLaunch = false;
+      window.__ZEROOS_TEST__.failLaunch = false;
     });
     await page.waitForSelector("#launch", { state: "hidden" });
   });

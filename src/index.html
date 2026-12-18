@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#07080c" />
-    <title>MomOS</title>
+    <title>ZeroOS</title>
     <link rel="stylesheet" href="styles.css" />
     <script type="module" src="app.js"></script>
   </head>
@@ -20,7 +20,7 @@
 
     <main class="shell">
       <header class="topbar">
-        <div class="brand" aria-label="MomOS">
+        <div class="brand" aria-label="ZeroOS">
           <svg class="brand__mark" viewBox="0 0 48 48" aria-hidden="true">
             <defs>
               <linearGradient id="brand-ring" x1="8" y1="6" x2="40" y2="44" gradientUnits="userSpaceOnUse">
@@ -38,7 +38,7 @@
             <circle cx="24" cy="23" r="12.5" fill="none" stroke="url(#brand-ring)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="58 21" transform="rotate(-58 24 23)" />
             <path d="M21 16.8c0-.9.9-1.4 1.7-1l9.1 5.3c.8.4.8 1.6 0 2l-9.1 5.3c-.8.4-1.7-.1-1.7-1V16.8Z" fill="#fff" />
           </svg>
-          <span class="brand__name">Mom<span>OS</span></span>
+          <span class="brand__name">Zero<span>OS</span></span>
         </div>
 
         <div class="topbar__right">
@@ -148,7 +148,7 @@
       <div class="setting-row">
         <div class="setting-copy">
           <span class="setting-label" id="autostart-label">Launch at startup</span>
-          <span class="setting-help">Have MomOS ready when you log in.</span>
+          <span class="setting-help">Have ZeroOS ready when you log in.</span>
         </div>
         <button id="toggle-autostart" class="switch" type="button" role="switch" aria-checked="false" aria-labelledby="autostart-label">
           <span class="switch__knob"></span>
@@ -156,7 +156,7 @@
       </div>
 
       <div class="sheet__foot">
-        <span class="version">MomOS <span id="version">1.0.0</span></span>
+        <span class="version">ZeroOS <span id="version">1.0.0</span></span>
         <button id="check-updates" class="text-button" type="button">Check for updates</button>
       </div>
     </aside>
@@ -164,7 +164,7 @@
     <div id="update-banner" class="update-banner" role="status" hidden>
       <span class="update-banner__dot" aria-hidden="true"></span>
       <span class="update-banner__copy">
-        <strong>MomOS <span data-update-version></span> is ready</strong>
+        <strong>ZeroOS <span data-update-version></span> is ready</strong>
         <small>Install whenever you like. Nothing stops playing.</small>
       </span>
       <button id="update-banner-install" class="pill pill--primary" type="button">Update</button>
@@ -180,7 +180,7 @@
         </svg>
       </div>
       <h2 id="update-title">Update available</h2>
-      <p class="modal__lead" id="update-lead">MomOS <span data-update-version></span> is ready to install.</p>
+      <p class="modal__lead" id="update-lead">ZeroOS <span data-update-version></span> is ready to install.</p>
       <p class="modal__notes" data-update-notes hidden></p>
       <p class="modal__reassure" id="update-reassure">Your settings stay exactly as they are. You choose when to restart.</p>
 
@@ -208,7 +208,7 @@
     <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
     <noscript>
-      <div class="noscript">MomOS needs JavaScript enabled to open your streaming apps.</div>
+      <div class="noscript">ZeroOS needs JavaScript enabled to open your streaming apps.</div>
     </noscript>
   </body>
 </html>
