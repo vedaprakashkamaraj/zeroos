@@ -1,6 +1,6 @@
 # Architecture
 
-MomOS is a small Tauri 2 desktop app: one native window, one webview, one Rust
+ZeroOS is a small Tauri 2 desktop app: one native window, one webview, one Rust
 process, and two preferences. The frontend is deliberately dependency-free; the
 backend is the only code that can open a URL or touch the updater.
 
@@ -60,8 +60,8 @@ The function validates the ID, looks up the fixed URL, and calls
 assert the exact URL without launching a browser. Unknown IDs are rejected before
 the opener is touched.
 
-Using the OS handler means MomOS inherits the user's default browser or installed
-service app, including that browser's logins, extensions, and DRM support. MomOS
+Using the OS handler means ZeroOS inherits the user's default browser or installed
+service app, including that browser's logins, extensions, and DRM support. ZeroOS
 does not embed a webview for streaming, proxy video, or inspect page content.
 
 ### `config.rs` — two booleans
@@ -73,7 +73,7 @@ does not embed a webview for streaming, proxy video, or inspect page content.
 }
 ```
 
-`MOMOS_CONFIG_DIR` overrides the directory for tests. Otherwise the path comes
+`ZEROOS_CONFIG_DIR` overrides the directory for tests. Otherwise the path comes
 from Tauri's `app_config_dir`, which keeps settings outside the install directory
 and outside the updater's reach.
 
@@ -94,7 +94,7 @@ UpdateInfo { version, current_version, notes }
 
 `install` re-checks, downloads, verifies the signature through the plugin, and
 emits download progress fields (`downloaded`, `total`). It emits
-`momos:update-installed` when the installation is staged. It never restarts the
+`zeroos:update-installed` when the installation is staged. It never restarts the
 app.
 
 `spawn_auto_check` waits 20 seconds after launch, checks quietly, and repeats
@@ -186,13 +186,13 @@ errors are logged to the console, not shown to the user.
 ```text
 Launch + 20 s, then every 6 h
   → updater.check()
-  → if newer: emit "momos:update-available" { version, notes }
+  → if newer: emit "zeroos:update-available" { version, notes }
   → frontend shows a quiet banner (focus unchanged)
   → user opens it and chooses Install update
   → invoke("install_update")
   → download + signature verification
-  → emit "momos:update-progress" repeatedly
-  → emit "momos:update-installed"
+  → emit "zeroos:update-progress" repeatedly
+  → emit "zeroos:update-installed"
   → frontend offers "Restart now"
   → invoke("restart_app") only on user action
 ```
@@ -208,7 +208,7 @@ outside the bundle, so replacing the app does not touch them.
   app, with its own sandbox and account security.
 - **Restrictive CSP:** no remote code or assets.
 - **Signed updates:** the updater plugin verifies the signature before install.
-- **No credentials:** MomOS never asks for or stores streaming credentials.
+- **No credentials:** ZeroOS never asks for or stores streaming credentials.
 - **Minimal capabilities:** the Tauri capability file grants only `core:default`.
 
 ## Performance decisions

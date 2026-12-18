@@ -1,8 +1,8 @@
 {
-  "name": "momos",
+  "name": "zeroos",
   "private": true,
   "version": "1.0.0",
-  "description": "MomOS — a calm, TV-style launcher for streaming apps.",
+  "description": "ZeroOS — a calm, TV-style launcher for streaming apps.",
   "license": "MIT",
   "type": "module",
   "scripts": {

@@ -1,6 +1,6 @@
 # Third-party notices
 
-MomOS is MIT-licensed. It bundles or depends on the following third-party works.
+ZeroOS is MIT-licensed. It bundles or depends on the following third-party works.
 
 ## Fonts
 
@@ -15,8 +15,8 @@ MomOS is MIT-licensed. It bundles or depends on the following third-party works.
 ## Brand logos and names
 
 The Netflix, Prime Video, JioHotstar, ZEE5, and YouTube names and logos are
-trademarks or registered trademarks of their respective owners. MomOS uses them
-only to identify the service that a tile opens. MomOS is not affiliated with,
+trademarks or registered trademarks of their respective owners. ZeroOS uses them
+only to identify the service that a tile opens. ZeroOS is not affiliated with,
 endorsed by, or sponsored by any of these companies.
 
 - **Netflix** and **YouTube** icon paths: [Simple Icons](https://simpleicons.org/),
@@ -72,12 +72,12 @@ cargo metadata --format-version 1
   provided by the operating system.
 - **WKWebView** (macOS) — part of the operating system.
 
-MomOS does not redistribute these platform webviews; it uses the copy supplied
+ZeroOS does not redistribute these platform webviews; it uses the copy supplied
 by the operating system.
 
 ## Development and test tooling
 
-These are used to build or test MomOS and are not part of the runtime UI:
+These are used to build or test ZeroOS and are not part of the runtime UI:
 
 - **Node.js** — MIT-style license, <https://nodejs.org>
 - **Tauri CLI** (`@tauri-apps/cli`) — MIT OR Apache-2.0
@@ -87,6 +87,6 @@ These are used to build or test MomOS and are not part of the runtime UI:
 
 ## Streaming content
 
-MomOS contains no video content, catalogs, subtitles, DRM keys, or service
+ZeroOS contains no video content, catalogs, subtitles, DRM keys, or service
 accounts. All playback happens on the service's official website or in the
 service's own application under that service's terms.
